@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>Unraid templates for FiloQ, the filament inventory for 3D printing. FiloQ Spoolman is maintained by its author, Tobias Leuschner, and the template always follows the latest release. Support happens in the GitHub issues of FiloQ Spoolman.</Profile>
+  <Icon>https://raw.githubusercontent.com/TobiasLeuschner/unraid-templates/main/icon.svg</Icon>
+  <WebPage>https://github.com/TobiasLeuschner/FiloQ-Spoolman</WebPage>
+</CommunityApplications>

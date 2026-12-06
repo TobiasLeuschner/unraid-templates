@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>FiloQ-Spoolman</Name>
+  <Repository>ghcr.io/tobiasleuschner/filoq-spoolman:latest</Repository>
+  <Registry>https://github.com/TobiasLeuschner/FiloQ-Spoolman/pkgs/container/filoq-spoolman</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/TobiasLeuschner/FiloQ-Spoolman/issues</Support>
+  <Project>https://github.com/TobiasLeuschner/FiloQ-Spoolman</Project>
+  <Overview>FiloQ Spoolman keeps track of your 3D printing filament: vendors, filaments and spools, with remaining weight, locations, NFC tags and printable QR labels. It is a fork of Spoolman with a new web client, sign-in with users and API keys, and a migration assistant that copies everything from an existing Spoolman instance. It works with the FiloQ app, Moonraker (Klipper), OctoPrint and Home Assistant.&#xD;
+&#xD;
+First start: open the web UI and create the owner account. Whoever opens a new instance first claims it, so do this before you make the port reachable for others.&#xD;
+&#xD;
+Printer integrations need an API key, created in the web UI under Account. To run without sign-in, as original Spoolman does, set "Sign-in" to FALSE.</Overview>
+  <Category>Tools:Utilities Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:8000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/TobiasLeuschner/unraid-templates/main/templates/filoq-spoolman.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/TobiasLeuschner/unraid-templates/main/filoq-spoolman.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Web UI port" Target="8000" Default="7912" Mode="tcp" Description="Host port for the web UI and the API. The container listens on 8000." Type="Port" Display="always" Required="true" Mask="false">7912</Config>
+  <Config Name="Data" Target="/home/app/.local/share/spoolman" Default="/mnt/user/appdata/filoq-spoolman" Mode="rw" Description="Database, backups, logs and the instance's secret key. Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/filoq-spoolman</Config>
+  <Config Name="Sign-in" Target="SPOOLMAN_AUTH_ENABLED" Default="TRUE" Mode="" Description="TRUE: users, passwords and API keys (recommended). FALSE: no sign-in, every endpoint is open to anyone who can reach the port, as in original Spoolman." Type="Variable" Display="always" Required="true" Mask="false">TRUE</Config>
+  <Config Name="Time zone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Time zone for dates and logs, e.g. Europe/Berlin." Type="Variable" Display="always" Required="false" Mask="false">Europe/Berlin</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns the files in the data folder. 99 is Unraid's nobody user." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns the files in the data folder. 100 is Unraid's users group." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="Automatic backup" Target="SPOOLMAN_AUTOMATIC_BACKUP" Default="TRUE" Mode="" Description="TRUE: back up the SQLite database every night into the data folder. FALSE: no automatic backups." Type="Variable" Display="advanced" Required="false" Mask="false">TRUE</Config>
+  <Config Name="Trusted proxies" Target="SPOOLMAN_TRUSTED_PROXIES" Default="" Mode="" Description="Only behind a reverse proxy: comma-separated IPs or networks of the proxy, e.g. 172.16.0.0/12. Leave empty otherwise." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Base path" Target="SPOOLMAN_BASE_PATH" Default="" Mode="" Description="Only when served under a sub-path of a reverse proxy, e.g. /spoolman. Leave empty otherwise." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Log level" Target="SPOOLMAN_LOGGING_LEVEL" Default="INFO" Mode="" Description="DEBUG, INFO, WARNING, ERROR or CRITICAL." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+</Container>
